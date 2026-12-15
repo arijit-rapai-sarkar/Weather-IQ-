@@ -1,0 +1,143 @@
+﻿/* The daily planner shares the dashboard's local landscapes and glass palette. */
+#planner{
+ --sky:var(--clear);--wash:#21468666;--inset:clamp(16px,2vw,30px);
+ max-width:1580px;margin:0 auto;padding:0 var(--inset) 18px;
+ background:linear-gradient(145deg,#162844db,#0c172ef5 60%,#1d2142dc);border-color:#8bbcff38
+}
+#planner:focus-visible{outline:2px solid var(--blue)}
+#planner[data-mood=rain]{--wash:#2432689c}
+#planner[data-mood=night]{--wash:#151748c4}
+#planner[data-mood=heat]{--wash:#ad553633}
+#planner[data-mood=unknown]{--wash:#1a395cb8}
+body[data-weather=storm] #planner{--sky:var(--storm)}
+.plan-cover{
+ margin:0 calc(-1 * var(--inset));padding:22px var(--inset) 25px;position:relative;isolation:isolate;
+ background:linear-gradient(90deg,#091831fa,#102348cf 47%,#11294b40),linear-gradient(0deg,#10213bf2,transparent),linear-gradient(var(--wash),var(--wash)),var(--sky) center 57%/cover
+}
+.plan-cover:after{
+ content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,#79e1ffb3,#c192ff99,transparent);
+ background-size:170% 100%;animation:plan-ray 9s ease-in-out infinite alternate
+}
+@keyframes plan-ray{to{background-position:100% 0}}
+.plan-toolbar,.plan-heading,.plan-profile,.plan-kicker,#planner h3,.pick-head,.plan-rating,.pick-when,#planner summary,.time-choice{display:flex;align-items:center;gap:10px}
+.plan-toolbar,.plan-heading,.time-choice{flex-wrap:wrap;justify-content:space-between}
+.plan-kicker{color:#91e8ff;letter-spacing:1.6px;font-size:11px;font-weight:680;text-transform:uppercase;margin-right:auto}
+.plan-kicker svg{font-size:15px}
+#planner select,#planRefresh{color:white;border:1px solid #bcdbff52;border-radius:13px;background:#101e38db;font:inherit;height:43px;padding:0 13px;max-width:100%;min-width:0;cursor:pointer}
+.plan-profile{position:relative;max-width:100%;font-size:14px}
+.plan-profile>span{position:absolute;left:12px;pointer-events:none;color:#93e5ff}
+#planner #planProfile{padding-left:38px}
+#planner select:focus-visible,#planner summary:focus-visible,.hour-track:focus-visible{outline:2px solid #9ae6ff;outline-offset:2px}
+#planRefresh{width:43px;padding:0}
+#planRefresh:hover{background:#164b74}
+#planner h2{font-size:clamp(25px,2.45vw,38px);letter-spacing:-1.2px;margin:16px 0;line-height:1.15}
+#planWeather,#planAdvice{max-width:810px;font-size:14px;line-height:1.6}
+#planWeather{display:grid;gap:5px;color:#e5eeff}
+#planWeather b{color:#8addff;font-size:13px;display:inline-block;min-width:115px;font-weight:560}
+#planAdvice{margin-top:13px;color:#f1f6ff}
+#planAdvice p{margin:8px 0 0;padding-left:12px;border-left:2px solid #7de8db;color:#d4fff4}
+#planHighlights{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line);padding:21px 0}
+#planHighlights>div{display:flex;align-items:flex-start;gap:11px;padding:0 16px;color:var(--muted);font-size:12px}
+#planHighlights>div+div{border-left:1px solid var(--line)}
+#planHighlights>div:first-child{padding-left:0}
+#planHighlights>div:last-child{padding-right:0}
+#planHighlights svg{flex:none;font-size:16px;color:#ffcc73}
+#planHighlights>div:nth-child(2) svg{color:#8de0be}
+#planHighlights>div:nth-child(3) svg{color:#8dd9ff}
+#planHighlights>div:last-child svg{color:#ff9e90}
+#planHighlights b{display:block;margin-top:5px;font-size:14px;font-weight:550;color:white;line-height:1.45}
+#planner h3{font-size:19px;font-weight:580;margin:0;letter-spacing:-.5px}
+#planner h3 svg,#planner a{color:#8cdfff}
+.plan-times{margin:0 0 21px;padding:18px 0;border-bottom:1px solid var(--line)}
+#timeInfo,.plan-note{margin-top:9px;font-size:12px;color:var(--muted);line-height:1.55}
+#timeInfo{font-size:13px}
+#checkHours{background:#47caff13;color:#a5e7ff;border-color:#5bdfff42}
+#checkHours:disabled{display:none}
+.time-choice{margin:14px 0 8px;font-size:14px}
+.time-choice b{color:#a5ebdc;font-weight:550}
+.hour-track{overflow:auto;display:flex;gap:9px;padding:5px 0;scrollbar-width:thin;scroll-snap-type:x proximity}
+.plan-hour{flex:none;display:grid;gap:7px;min-width:159px;padding:13px;border:1px solid var(--line);border-radius:15px;font-size:12px;color:#c1d4ee;scroll-snap-align:start}
+.plan-hour b{color:white}
+.plan-hour.chosen{background:#3affca0d;border-color:#57edba6b}
+#planFilters{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 18px}
+#planFilters button{padding:9px 12px;border-radius:11px;font-size:12px;color:#cddbf2;border:1px solid var(--line)}
+#planFilters [aria-pressed=true],#savedPicks[aria-pressed=true]{color:#9aebff;border-color:#68d9ff7a;background:#228dd339}
+#planCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.plan-card{
+ --accent:#73d9ff;--tint:color-mix(in srgb,var(--accent) 12%,transparent);
+ min-width:0;padding:18px;position:relative;isolation:isolate;border:1px solid var(--line);border-radius:18px;
+ background:radial-gradient(ellipse at 5% 0,var(--tint),transparent 70%),#162540a1;
+ transition:transform .32s var(--ease),border-color .35s,box-shadow .35s;animation:enter .42s var(--ease) backwards
+}
+.plan-card[data-group="1"]{--accent:#c2a2ff}
+.plan-card[data-group="2"]{--accent:#81e9a8}
+.plan-card[data-group="3"]{--accent:#ffab76}
+.plan-card[data-group="4"]{--accent:#ffd16f}
+.plan-card[data-group="5"]{--accent:#90afff}
+.plan-card:nth-child(2){animation-delay:.04s}
+.plan-card:nth-child(3){animation-delay:.08s}
+.plan-card:nth-child(n+4){animation-delay:.12s}
+.plan-card:before{
+ content:"";pointer-events:none;position:absolute;inset:-1px;border-radius:inherit;padding:1px;
+ background:conic-gradient(from var(--sweep),transparent 74%,var(--accent),transparent);
+ mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:.48
+}
+.plan-card:hover:before,.plan-card:focus-within:before{animation:orbit 6s linear infinite}
+@media(hover:hover){
+ .plan-card:hover{transform:translateY(-3px);box-shadow:0 8px 25px var(--tint)}
+}
+.activity-art{width:45px;height:45px;flex:none;padding:8px;background:var(--tint);border-radius:14px;color:var(--accent);fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.plan-card:is(:hover,:focus-within) .activity-art{animation:float 2.6s ease-in-out infinite}
+.pick-head button{margin-left:auto;flex:none;width:35px;height:38px;color:#adc1dd;border-radius:10px}
+.pick-head button[aria-pressed=true] svg,#savedPicks[aria-pressed=true] svg{fill:#93dfff;color:#93dfff}
+.plan-rating{--tone:#72edbe;gap:6px;padding:6px 9px;border-radius:15px;font-size:11px;font-weight:620;color:var(--tone);background:color-mix(in srgb,var(--tone) 10%,transparent);width:fit-content}
+.plan-rating[data-rating="1"]{--tone:#84d8ff}
+.plan-rating[data-rating="2"]{--tone:#ffdb85}
+.plan-rating[data-rating="3"]{--tone:#ffae77}
+.plan-rating[data-rating="4"]{--tone:#ff959d}
+.plan-rating i{width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 9px currentColor;animation:plan-lit 1.3s ease-in-out 2}
+@keyframes plan-lit{50%{opacity:.55}}
+.plan-card h4{font-size:18px;letter-spacing:-.45px;margin:15px 0 7px;font-weight:590}
+.plan-card p{color:#c0cfe6;font-size:13px;line-height:1.55}
+.plan-card>p{min-height:3.1em}
+.pick-when{font-size:12px;color:var(--accent);margin:12px 0;gap:7px}
+#planner details{border-top:1px solid var(--line)}
+#planner summary{cursor:pointer;justify-content:space-between;padding:12px 0 0;font-size:13px;color:#dae9ff;list-style:none}
+#planner summary::-webkit-details-marker{display:none}
+#planner summary svg{transition:rotate .28s;flex:none}
+#planner details[open] svg{rotate:90deg}
+#planner details p{margin-top:10px;animation:fade .35s}
+.plan-note{margin-top:16px}
+#planner .plan-help{margin-top:12px}
+.plan-help p{font-size:13px;line-height:1.55;color:#c3d4eb}
+@media(max-width:1220px){
+ #planCards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #planHighlights{grid-template-columns:1fr 1fr;row-gap:18px}
+ #planHighlights>div:nth-child(3){padding-left:0;border:0}
+}
+@media(max-width:760px){
+ .plan-cover{background:linear-gradient(95deg,#071935eb,#112546ad),linear-gradient(var(--wash),var(--wash)),var(--sky) 70% center/cover}
+ #planCards{grid-template-columns:1fr}
+ .plan-card>p{min-height:0}
+ .plan-kicker{width:100%}
+ .plan-profile{flex:1}
+ #planProfile{width:100%}
+ #planner select{font-size:16px}
+ #planner h2{font-size:26px}
+ #planWeather b{display:block}
+ #planHighlights b{font-size:13px}
+ #planHighlights>div{padding:0 10px;gap:5px;flex-direction:column}
+ #planFilters{flex-wrap:nowrap;overflow:auto;padding-bottom:8px;scrollbar-width:thin}
+ #planFilters button{flex:none;min-height:41px}
+ #planner summary{min-height:44px}
+ #planner .chip{min-height:40px}
+ .plan-card{padding:15px}
+ .plan-heading{gap:12px}
+}
+@media(max-width:380px){
+ .plan-card{padding:12px}
+ .pick-head{gap:5px}
+ .plan-rating{font-size:10px}
+ .activity-art{width:38px;height:38px}
+}
+

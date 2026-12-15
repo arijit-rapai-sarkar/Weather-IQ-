@@ -1,0 +1,61 @@
+﻿dialog.history-view{width:min(760px,95vw);font-variant-numeric:tabular-nums}
+.history-tools,.history-pages,#historyRange,.history-summary,.history-cursor{display:flex;align-items:center;gap:8px}
+.history-tools,.history-cursor{justify-content:space-between}
+.history-tools{margin:12px 0;flex-wrap:wrap}
+.history-tools h3,#historyCount{margin:0}
+#historyCount,.history-pages,.history-summary,.history-cursor{font-size:13px;color:var(--muted)}
+#historyRange{gap:2px;padding:3px;background:#08132966;border:1px solid var(--line);border-radius:22px}
+#historyRange button,.history-pages button{min-width:36px;height:32px;padding:0 10px;border-radius:20px;font-size:13px;color:#c1cee3}
+#historyRange [aria-pressed=true]{color:white;background:#91cfff34;box-shadow:inset 0 1px 0 #ffffff30}
+#historyMetrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+#historyMetrics button{display:grid;justify-items:start;justify-content:start;gap:8px;padding:14px;border-radius:16px;text-align:left;background:#ffffff07;border:1px solid var(--line)}
+#historyMetrics span{display:flex;gap:6px;align-items:center;color:#ccdaed;font-size:13px}
+#historyMetrics svg{color:var(--tint)}
+#historyMetrics strong{font-size:clamp(17px,3vw,22px);font-weight:500;color:white}
+#historyMetrics button:is(:hover,[aria-pressed=true]){border-color:var(--tint);background:color-mix(in srgb,var(--tint) 13%,transparent)}
+#historyMetrics [aria-pressed=true] strong,.history-cursor b{color:var(--tint)}
+#historyTrend{margin:14px 0 20px;padding:16px 18px;border-radius:18px;background:#09162870;border:1px solid var(--line)}
+.history-summary{gap:18px;justify-content:space-between}
+.history-summary b{color:#f3f8ff;font-weight:540;margin-left:4px}
+.history-cursor{margin:12px 0 20px;border-top:1px solid var(--line);padding-top:10px}
+.history-cursor b{font-size:16px;font-weight:580}
+.history-graph{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 12px;font-size:11px;color:var(--muted);padding-right:8px}
+.history-scale{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;line-height:0}
+.history-times{grid-column:2;display:flex;justify-content:space-between;gap:3px}
+.history-times span{text-align:center}
+.history-plot{height:clamp(126px,20dvh,220px);position:relative;cursor:crosshair;touch-action:pan-y}
+.history-plot:focus-visible{outline:2px solid var(--blue);outline-offset:6px}
+.history-plot svg{width:100%;height:100%;display:block;overflow:visible}
+.history-line{animation:traceHistory .8s var(--ease) backwards}
+@keyframes traceHistory{from{clip-path:inset(-5% 100% -5% -5%)}to{clip-path:inset(-5%)}}
+.history-plot i{position:absolute;display:block;width:7px;height:7px;transform:translate(-50%,-50%);border-radius:50%;background:var(--tint);border:1px solid #132137;pointer-events:none}
+.history-marker{position:absolute;inset:0 auto 0 0;border-left:1px dashed #ffffff70;pointer-events:none}
+.history-marker i{width:12px;height:12px;left:-.5px;border:2px solid #fff;box-shadow:0 0 0 5px #bedfff30}
+.history-pages button{border:1px solid var(--line);padding:0}
+#historyTable{border-collapse:collapse;width:100%;font-size:13px;text-align:right}
+#historyTable :is(th,td){font-weight:420;padding:10px 0;border-top:1px solid var(--line)}
+#historyTable th:first-child{text-align:left}
+#historyTable thead th{font-size:12px;color:var(--muted)}
+#historyTable tbody tr:hover{background:#a7d5ff0a}
+@media(max-width:640px){
+ dialog.history-view{padding:16px}
+ #historyMetrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #historyMetrics button{padding:10px 12px;gap:4px}
+ #historyMetrics span{font-size:12px}
+ #historyTrend{padding:13px 11px}
+ .history-summary{gap:4px;text-align:center;justify-content:space-around}
+ .history-summary b{display:block;margin:0}
+ .history-summary,.history-cursor,#historyCount{font-size:12px}
+ .history-graph{gap:10px 6px;font-size:10px}
+ .history-times span:nth-child(even){display:none}
+ .history-tools{gap:10px}
+ #historyTable{font-size:12px}
+ #historyTable thead th{font-size:11px}
+ #historyTable :is(th,td){padding:9px 2px}
+ #historyTable th:first-child{width:20%}
+}
+@media(max-width:370px){
+ #historyTable,#historyTable thead th{font-size:10px}
+ #historyMetrics button{padding:10px 7px}
+ .history-summary,.history-cursor{font-size:11px}
+}

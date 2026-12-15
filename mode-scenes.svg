@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Each scene shares the sky and distant ridges, tinted by its card. -->
+  <defs>
+    <linearGradient id="haze" x2="0" y2="1"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#ddeaff" stop-opacity=".25"/></linearGradient>
+    <linearGradient id="face" x2="0.3" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#ffd69b"/></linearGradient>
+    <g id="hills">
+      <rect width="320" height="120" fill="url(#haze)"/>
+      <g fill="currentColor"><circle cx="230" cy="59" r="47" opacity=".09"/><circle cx="230" cy="59" r="35" opacity=".2"/></g>
+      <circle cx="230" cy="59" r="24" fill="url(#face)"/>
+      <path fill="#fff" opacity=".24" d="M5 54h98L78 51q-8-10-17-3-13-18-32 3zM182 34h82l-30-3q-10-9-19 0zM240 59h80V49l-19 3q-14-9-24 3z"/>
+      <path fill="currentColor" opacity=".5" d="M0 81l54-25 27 10 53-35 43 40 18-9 14 5 55-26 56 28v51H0"/>
+      <path fill="#10213b" opacity=".65" d="M0 50l78 42 52-24 54 16 35-14 19 6 82-28v72H0"/>
+      <path fill="#0a1726" d="M0 68q99 33 160 23t160-12v41H0"/>
+      <path fill="#fff" d="M83 19h2v2h-2zM24 28h2v2h-2zM288 23h2v2h-2zM185 13h2v2h-2z"/>
+    </g>
+    <g id="pine" fill="#091722"><path d="M0-50l-10 22h5l-11 18h12v10h8v-10h12L5-28h5z"/><path fill="currentColor" opacity=".45" d="M0-50l10 22H5l11 18H0z"/></g>
+    <g id="box"><path fill="url(#face)" d="M0 0l15-6 16 6-16 6z"/><path fill="currentColor" d="M0 0l15 6v17L0 17z"/><path fill="#152136" d="M15 6l16-6v17l-16 6z"/><path stroke="#fff" opacity=".8" stroke-width="3" d="M22-3L8 3v7"/></g>
+  </defs>
+  <symbol id="agriculture" viewBox="0 0 320 120">
+    <use href="#hills"/>
+    <path fill="#286448" d="M0 101q159-40 320-6v25H0"/>
+    <path fill="currentColor" d="M0 108l143-23L0 115zm46 12l97-35-72 35zm66 0l31-35-8 35zm70 0l-39-35 65 35zm85 0L143 85l152 35zM320 104L143 85l177 12z"/>
+    <path fill="#163438" d="M95 85V53a11 11 0 0122 0v32"/><path fill="#afeac4" d="M95 83V53q6-18 12 0v30"/>
+    <path fill="#93462d" d="M110 85V62l17-19h39l20 20v22z"/>
+    <path fill="#ffaf61" d="M153 85V61l14-18 18 20v22z"/><path fill="#163542" d="M104 63l20-24h46l20 25h-6l-17-19-14 18zM160 68h18v17h-18z"/>
+    <path stroke="#ffdfaf" fill="none" d="M160 68l18 17m0-17l-18 17M112 64h39m-23 1v20"/>
+    <use href="#pine" transform="translate(69 91) scale(.8)"/><use href="#pine" transform="translate(204 86) scale(.58)"/>
+  </symbol>
+  <symbol id="warehouse" viewBox="0 0 320 120">
+    <use href="#hills"/>
+    <path fill="#293748" d="M52 90V54l39-22 108 9 33 22v29z"/>
+    <path fill="#536074" d="M52 54l39-22 35 24v37l-74-4z"/>
+    <path fill="url(#face)" d="M46 56l44-28 111 10 37 25-112-5-35-24-41 25z"/>
+    <path fill="#101b2a" stroke="currentColor" stroke-width="2" d="M66 90V59h43v33m37 0V70h24v22m13 0V70h24v22"/>
+    <path stroke="#949eb1" stroke-width="3" d="M67 64h41m-41 5h41m-41 5h41"/>
+    <path stroke="currentColor" stroke-width="3" d="M126 58v36m-70-1h211"/>
+    <use href="#box" x="111" y="84"/><use href="#box" x="215" y="79"/><use href="#box" x="239" y="87"/><use href="#box" x="222" y="65"/>
+  </symbol>
+  <symbol id="school" viewBox="0 0 320 120">
+    <use href="#hills"/>
+    <path fill="#203976" stroke="currentColor" stroke-width="3" d="M87 86l88-8 48 11-92 20-44-10zM98 86V74l84-8 41 11v12l-94 12z"/>
+    <path fill="url(#face)" d="M132 100l87-19v7l-87 18zm-2-15l92-15v8l-92 16z"/>
+    <path fill="#0f2450" stroke="currentColor" stroke-width="2" d="M112 41v26q44 22 92 0V40z"/>
+    <path fill="url(#face)" d="M76 39l83-23 83 23-84 25z"/>
+    <path fill="#115381" d="M87 39l72-20 72 20-73 21z"/>
+    <path stroke="#ffe080" fill="none" stroke-width="3" d="M158 38l-63 10v19"/><circle cx="158" cy="38" r="5" fill="#fff6b7"/><path fill="#ffd47a" d="M95 61l-6 18h12z"/>
+  </symbol>
+
+  <symbol id="industrial" viewBox="0 0 320 120">
+    <use href="#hills"/>
+    <path fill="#182333" stroke="#8292a6" stroke-width="3" d="M146 103V72h95v31m-72-31v30m24-30v30m24-30v30M146 87h97M146 72V56h52v16"/>
+    <g stroke="currentColor" stroke-width="3" fill="none">
+      <path d="M72 33h173v-7H72zM106 104V33h13v71m0-10l-13-11 13-10-13-10 13-10-13-10 13-10M83 26l30-15 94 15M113 11v15"/>
+      <path stroke-width="1.5" d="M212 33v21l-14 7m14-7 14 7"/>
+    </g>
+    <path fill="url(#face)" d="M201 60h28v7h-28zM66 28h22v14H66zm42 5h24v14h-24zM93 99h40v6H93z"/>
+  </symbol>
+
+
+
+  <symbol id="poultry" viewBox="0 0 320 120">
+    <use href="#hills"/>
+    <path fill="#7b351e" d="M57 91V51l36-26 38 25v41z"/><path fill="#ffd39b" d="M48 52l45-33 47 33h-12L93 30 59 54zM70 90V60h19v30z"/>
+    <path stroke="#fdaf4d" stroke-width="5" d="M147 81v24m18-24v24m-25 0h17m2 0h17"/>
+    <path fill="#ff6447" d="M171 37q-12-21 3-15 3-15 10-3 13-7 7 15l-4 19q9 20-7 16z"/>
+    <path fill="url(#face)" d="M101 40l43 16q15 0 20-20 11-19 26-1l-6 17q5 49-43 40-33-8-40-52"/>
+    <path fill="currentColor" d="M121 58q28-8 42 13-21 24-42-13m67-19 16 6-16 4z"/>
+    <circle cx="181" cy="37" r="3" fill="#222"/>
+  </symbol>
+  <symbol id="dairy" viewBox="0 0 320 120">
+    <use href="#hills"/><path fill="#387452" d="M0 105Q128 70 320 114v6H0"/>
+    <path stroke="#fff3cf" stroke-width="10" d="M116 68v36m16-34v30m45-32v36m-15-36v30"/>
+    <rect x="103" y="41" width="90" height="43" rx="17" fill="#fff8e9"/>
+    <path fill="#25334a" d="M113 43q17 30 34 0zm20 41q16-43 33 0zm21-43q13 30 26 0zM190 40q-34-23-24-1l19 9zm19 1q37-21 24-1l-21 9z"/>
+    <path fill="#ffe2a6" d="M190 40q-18-4-14-22l20 15h9l17-15q1 17-14 22z"/>
+    <rect x="181" y="30" width="36" height="42" rx="14" fill="#fff7e6"/>
+    <ellipse cx="199" cy="66" rx="19" ry="10" fill="#ffa994"/>
+    <path stroke="#18324c" stroke-width="5" stroke-linecap="round" d="M190 47v2m17-2v2m-14 16v1m12-1v1"/>
+  </symbol>
+  <symbol id="aquaculture" viewBox="0 0 320 120">
+    <use href="#hills"/><path fill="#10759b" d="M0 70q80-10 160 0t160 0v50H0"/>
+    <path stroke="currentColor" fill="none" stroke-width="3" d="M30 83h58m-32 12h43m91-16h86m-50 14h65m-158 13h74"/>
+    <path fill="currentColor" d="M82 49l44 12q33-46 92-7-39 56-94 22L89 93l9-24zm51-3 9-24 34 13"/>
+    <path fill="url(#face)" d="M130 78q43-4 88-24-34 51-88 24"/>
+    <path fill="#16516e" d="M172 52l-27 11 24 9z"/><circle cx="194" cy="51" r="5" fill="#0b1f32"/>
+    <g fill="none" stroke="white" opacity=".8"><circle cx="217" cy="37" r="4"/><circle cx="206" cy="22" r="7"/></g>
+  </symbol>
+  <symbol id="greenhouse" viewBox="0 0 320 120">
+    <use href="#hills"/>
+    <path fill="#83eee95c" stroke="#cfefde" stroke-width="4" d="M68 96V53l43-33h86l44 33v43zM111 20l44 33v43m0-43h86m-130 0v43m74-43-44-33m30 0 43 33v43M68 53h87"/>
+    <g fill="currentColor"><path id="sprout" d="M90 94v-8Q72 86 72 68q17 1 20 14 2-17 20-18-1 22-17 22v8z"/>
+    <use href="#sprout" x="40"/><use href="#sprout" x="84"/><use href="#sprout" x="127"/></g>
+    <path stroke="#d79957" stroke-width="7" d="M61 98h188"/>
+  </symbol>
+</svg>

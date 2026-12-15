@@ -1,0 +1,128 @@
+﻿#analytics{
+ display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap);max-width:1580px;margin:auto;
+ font-variant-numeric:tabular-nums
+}
+.analysis-tools,.analysis-source,.analysis-heading,#analysisDates,#analysisInspect,#analysisValues,#analysisBaseline{
+ display:flex;align-items:center;gap:12px;flex-wrap:wrap
+}
+.analysis-source{margin-right:auto;color:var(--muted);font-size:14px;gap:9px}
+.analysis-source .icon{color:var(--blue)}
+.analysis-switch{
+ display:flex;padding:4px;border-radius:14px;border:1px solid var(--line);
+ background:#07142b80;gap:3px
+}
+.analysis-switch button{padding:8px 15px;flex:1;border-radius:10px;font-size:13px;font-weight:550;color:var(--muted)}
+.analysis-switch button[aria-pressed=true]{
+ background:linear-gradient(120deg,#5fbcff47,#93adff35);color:#e7f6ff;box-shadow:inset 0 0 0 1px #92d9ff4d;opacity:1
+}
+#analysisDates{align-items:flex-end}
+#analysisDates label{display:grid;gap:6px;color:var(--muted);font-size:13px}
+#analysisDates input{padding:10px;background:#0a1735a8;border-radius:11px;border:1px solid var(--line);color:white}
+#sensorPicker{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+#sensorPicker button{
+ display:grid;justify-content:stretch;gap:11px;padding:15px;text-align:left;
+ background:#0a1b3499;border:1px solid var(--line);border-radius:17px;box-shadow:0 6px 16px #06122a24
+}
+#sensorPicker button:is(:hover,[aria-pressed=true]){
+ background:linear-gradient(115deg,color-mix(in srgb,var(--series) 21%,transparent),transparent),#0d1c34bf;
+ border-color:color-mix(in srgb,var(--series) 72%,transparent);color:white;opacity:1
+}
+#sensorPicker span{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:550;color:var(--muted)}
+#sensorPicker span .icon{color:var(--series)}
+#sensorPicker strong{font-weight:580;font-size:clamp(18px,1.55vw,25px);letter-spacing:-.5px}
+#sensorPicker i{margin-left:auto;border-radius:50%;border:1px solid #ffffff5c;width:15px;height:15px;flex:none}
+#sensorPicker [aria-pressed=true] i{background:var(--series);border-color:transparent}
+#sensorPicker [aria-pressed=true] i:before{
+ content:"";display:block;width:4px;height:7px;border:solid #0e1e34;border-width:0 2px 2px 0;transform:translate(4px,1px) rotate(45deg)
+}
+#analysisHelp,#analysisNotes{margin:10px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+#analysisGraph{margin:24px 0 18px;min-width:0;outline-offset:5px}
+#analysisGraph:focus-visible{outline:2px solid var(--blue);border-radius:8px}
+.analysis-chart+.analysis-chart{margin-top:24px}
+.axis-keys{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:21px}
+.axis-keys [data-value]{font-size:13px;color:var(--series)}
+.axis-keys b,#analysisValues b,#analysisBaseline b{color:var(--series);font-weight:580;font-size:13px}
+.axis-keys b{display:flex;align-items:center;gap:7px}
+.axis-keys b:before{content:"";background:currentColor;width:20px;height:3px;border-radius:3px}
+.axis-frame{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;column-gap:12px}
+.sensor-axis{
+ grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:space-between;
+ align-items:flex-end;line-height:0;font-size:12px;color:var(--series)
+}
+.comparison+.sensor-axis{grid-column:3;align-items:flex-start}
+.comparison{
+ grid-column:2;grid-row:1;position:relative;height:clamp(235px,31vh,360px);touch-action:pan-y;cursor:crosshair;
+ background:linear-gradient(#c9e3ff24 1px,transparent 1px) 0 0/100% 25%,
+ linear-gradient(to right,#c9e3ff12 1px,transparent 1px) 0 0/calc(100% / 6) 100%,#07172c38;
+ box-shadow:inset 0 -1px #c9e3ff24,inset -1px 0 #c9e3ff12
+}
+.split .comparison{height:150px}
+.sensor-trace{position:absolute;inset:0;pointer-events:none}
+.sensor-trace svg{display:block;width:100%;height:100%;overflow:visible;animation:traceHistory .55s var(--ease) both}
+.sample-point,.sample-focus{
+ position:absolute;width:8px;height:8px;transform:translate(-50%,-50%);border-radius:50%;
+ background:var(--series);border:1.5px solid #132241
+}
+.sample-focus{
+ left:var(--cursor);width:12px;height:12px;z-index:2;border:2px solid white;
+ box-shadow:0 0 0 5px color-mix(in srgb,var(--series) 22%,transparent),0 0 14px var(--series)
+}
+.inspect-guide,.pin-guide{position:absolute;top:0;bottom:0;left:var(--cursor);border-left:1px dashed #ecf7ffad;pointer-events:none}
+.pin-guide{left:var(--reference);display:none;border-color:#d8b4ff;border-width:2px}
+.pinned .pin-guide{display:block}
+.time-axis{grid-column:2;grid-row:2;position:relative;height:28px;margin-top:12px;font-size:12px;color:var(--muted)}
+.time-axis span{position:absolute;left:calc(var(--i) * 100% / 6);transform:translateX(-50%);white-space:nowrap;text-align:center}
+.analysis-empty{display:grid;justify-items:center;align-content:center;gap:16px;text-align:center;min-height:200px;color:var(--muted)}
+.analysis-empty .icon{font-size:32px;color:var(--blue)}
+#analysisInspect{padding-top:16px;border-top:1px solid var(--line);justify-content:space-between}
+#analysisValues,#analysisBaseline{gap:10px 20px;font-size:13px}
+#analysisBaseline{color:#e5ceff;margin-top:14px}
+#pinReading[aria-pressed=true]{color:#ecdfff;background:#aa7bff33}
+#statsBody{margin:18px 0 6px}
+#statsBody table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}
+#statsBody :is(th,td){padding:14px 6px;border-bottom:1px solid var(--line);font-weight:480}
+#statsBody thead th{color:var(--muted);font-size:12px}
+#statsBody th:first-child{text-align:left}
+#statsBody tbody th{color:var(--series)}
+#statsBody .icon{display:inline-block;vertical-align:middle;margin-right:6px}
+@media(max-width:1240px){
+ #sensorPicker{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #sensorPicker button{padding:12px 15px;gap:7px}
+}
+@media(max-width:760px){
+ .analysis-tools{gap:8px}
+ .analysis-source{flex:1;font-size:13px}
+ #analysisRange{flex:1 0 calc(100% - 56px)}
+ .analysis-switch button{padding:8px}
+ #sensorPicker{gap:8px}
+ #sensorPicker button{padding:11px}
+ #sensorPicker span{font-size:12px}
+ .time-axis span:nth-child(even){display:none}
+ #statsBody table,#statsBody tbody{display:block}
+ #statsBody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 6px;padding:14px 0;border-bottom:1px solid var(--line)}
+ #statsBody thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #statsBody tr :is(th,td){text-align:left;padding:0;border:0;font-size:13px}
+ #statsBody tr th{grid-column:1/-1}
+ #statsBody td:before{display:block;content:attr(data-label);color:var(--muted);font-size:11px;margin-bottom:5px}
+}
+@media(max-width:550px){
+ .comparison{height:clamp(200px,57vw,260px)}
+ #sensorPicker{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #analysisGraph{margin:20px 0 8px}
+ .axis-frame{grid-template-columns:39px minmax(0,1fr) 39px;column-gap:6px}
+ .sensor-axis,.time-axis{font-size:10px}
+ .time-axis span:nth-child(n):not(:first-child,:nth-child(4),:last-child){display:none}
+ .time-axis span:nth-child(4){display:inline}
+ .axis-keys b{font-size:12px}
+ .axis-keys b:before{width:11px}
+ #analysisMode{width:100%}
+ #analysisValues time{width:100%}
+ #analysisValues,#analysisBaseline{gap:8px 12px}
+ #analysisStats .chip{font-size:12px}
+}
+@media(max-width:370px){
+ #analysisRange span,#sensorPicker .icon{display:none}
+ #analysisRange button{padding:8px 5px}
+ #sensorPicker button{padding:10px 8px}
+ #statsBody tr{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

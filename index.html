@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c1017">
+<title>SmartWeatherDash</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./explore.css">
+<link rel="stylesheet" href="./history.css">
+<link rel="stylesheet" href="./feed.css">
+<link rel="stylesheet" href="./platform.css">
+<link rel="stylesheet" href="./alerts.css">
+<link rel="stylesheet" href="./planner.css">
+<link rel="stylesheet" href="./analytics.css">
+<link rel="stylesheet" href="./modes.css">
+<link rel="stylesheet" href="./feedback.css">
+<script src="./preferences.js" defer></script>
+<script src="./atmosphere.js" defer></script>
+<script src="./app.js" defer></script>
+<script src="./explore.js" defer></script>
+<script src="./history.js" defer></script>
+<script src="./platform.js" defer></script>
+<script src="./alert-rules.js" defer></script>
+<script src="./alerts.js" defer></script>
+<script src="./feed.js" defer></script>
+<script src="./activity-rules.js" defer></script>
+<script src="./planner.js" defer></script>
+<script src="./industries.js" defer></script>
+<script src="./industry-rules.js" defer></script>
+<script src="./analytics.js" defer></script>
+<script src="./mode-weather.js" defer></script>
+<script src="./modes.js" defer></script>
+<script src="./feedback.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="cloud" x2=".35" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#d6e2f3"/><stop offset="1" stop-color="#8ca1c2"/></linearGradient>
+    <radialGradient id="sun" cx=".35" cy=".3" r=".7"><stop stop-color="#fff299"/><stop offset="1" stop-color="#ffad21"/></radialGradient>
+  </defs>
+</svg>
+<button id="shade" aria-label="Close navigation" hidden></button>
+<nav aria-label="Dashboard navigation" id="sidebar">
+  <button id="brand" aria-label="Toggle navigation" title="Toggle navigation" aria-expanded="true" aria-controls="sidebar"><span data-icon="cloud-sun"></span><b>Weather<span>IQ</span></b><span data-icon="chevron-left"></span></button>
+  <button id="switchMode" data-action="modes" title="Change mode" aria-label="Change mode"><span data-icon="sparkles"></span><span>Change mode</span></button>
+  <a href="#/overview" data-action="home" title="Overview" aria-label="Overview"><span data-icon="house"></span><span>Overview</span></a>
+  <a href="#/live-monitoring" data-action="feed" title="Live Monitoring" aria-label="Live Monitoring"><span data-icon="activity"></span><span>Live Monitoring</span></a>
+  <a href="#/weather-forecast" data-action="forecast" title="Weather Forecast" aria-label="Weather Forecast"><span data-icon="cloud-sun"></span><span>Weather Forecast</span></a>
+  <a href="#/activity-plan" data-action="planner" title="Activity Plan" aria-label="Activity Plan"><span data-icon="calendar-days"></span><span>Activity Plan</span></a>
+  <a href="#/analytics" data-action="analytics" title="Analytics" aria-label="Analytics"><span data-icon="chart-no-axes-combined"></span><span>Analytics</span></a>
+  <button data-action="notifications" title="Smart Alerts" aria-label="Smart Alerts" class=""><span data-icon="bell"></span><span>Smart Alerts</span></button>
+  <a href="#/agriculture" data-action="farm" title="Agriculture" aria-label="Agriculture"><span data-icon="leaf"></span><span>Agriculture</span></a>
+  <hr><button data-action="map" title="Weather Map" aria-label="Weather Map" class=""><span data-icon="map"></span><span>Weather Map</span></button>
+  <button data-action="compare" title="Compare" aria-label="Compare" class=""><span data-icon="arrow-left-right"></span><span>Compare</span></button>
+  <a href="#/feedback" data-action="feedback" title="Feedback &amp; issues" aria-label="Feedback and issues"><span data-icon="feedback"></span><span>Feedback &amp; issues</span></a>
+  <hr class="push"><button data-action="station" title="System Status" aria-label="System Status" class=""><span data-icon="cpu"></span><span>System Status</span></button>
+  <button data-action="about" title="About Project" aria-label="About Project" class=""><span data-icon="circle-help"></span><span>About Project</span></button>
+  <button data-action="settings" title="Settings" aria-label="Settings" class=""><span data-icon="settings"></span><span>Settings</span></button>
+</nav>
+<main>
+<header>
+  <button id="menu" aria-label="Open navigation" title="Open navigation" aria-controls="sidebar" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+  <div class="welcome"><strong id="greeting" role="heading" aria-level="1" tabindex="-1">Overview</strong><small id="date"></small></div>
+  <button data-action="account" id="account"><span data-icon="user-round"></span>Sign in</button>
+  <div class="tools">
+    <button class="bell" data-action="theme" title="Switch theme" data-icon="sun"></button>
+    <div id="units"><button data-action="C">°C</button><button data-action="F">°F</button></div>
+    <button class="bell" data-action="notifications" title="Notifications" data-icon="bell"></button>
+    <button class="ask" data-action="assistant"><span data-icon="sparkles"></span>Ask AI</button>
+  </div>
+</header>
+<div class="dashboard" data-page="home">
+  <section id="modeBrief" aria-labelledby="briefTitle" hidden></section>
+  <section id="hero">
+    <canvas id="sky" width="1" height="1" aria-hidden="true"></canvas>
+    <div class="station-line"><button data-action="map" class="location" title="Open weather map"><span data-icon="map-pin"></span><span><strong id="city">Weather station</strong></span><span data-icon="chevron-right"></span></button><button id="status" data-action="station">Connecting</button></div>
+    <div id="current"></div><div id="summary"></div><div id="sync"><span id="feedTime"></span><button data-action="refresh" title="Refresh readings" data-icon="refresh-cw"></button></div>
+  </section>
+  <section id="conditions"></section>
+  <section id="score"></section>
+  <section id="air"></section>
+  <section id="farm" tabindex="-1"><h2><span data-icon="leaf"></span>Agriculture</h2><div id="field"></div></section>
+</div>
+<section id="feed" data-page="feed" aria-labelledby="feedTitle" hidden>
+  <div class="feed-top">
+    <h2 id="feedTitle"><span data-icon="radio"></span>Sensor readings</h2>
+    <span id="feedStatus" role="status">Connecting</span>
+    <div class="feed-actions">
+      <button class="chip" data-action="history"><span data-icon="chart-no-axes-combined"></span>History</button>
+      <button class="chip" id="feedCheck" aria-label="Refresh sensor feed" title="Refresh sensor feed" data-icon="refresh-cw"></button>
+    </div>
+  </div>
+  <div id="industryFeed" hidden></div>
+  <div id="sensorCards"></div>
+  <div class="feed-footer"><span id="feedInfo"></span><span id="recordedAt"></span><span id="feedPolling"></span></div>
+</section>
+
+<div class="forecast-page" data-page="forecast" hidden>
+  <section id="outlook">
+    <div class="heading"><h2>Today’s outlook</h2><button data-action="refresh" title="Refresh forecast" data-icon="refresh-cw"></button></div>
+    <div id="outlookData">Checking forecast…</div>
+  </section>
+  <section id="hours">
+    <div class="heading"><h2><span data-icon="clock-3"></span>Hourly forecast</h2>
+    <button data-action="estimate" id="estimate">Estimated</button>
+    <button title="Previous hours" data-action="previous" data-icon="chevron-left"></button>
+    <button title="Next hours" data-action="next" data-icon="chevron-right"></button></div>
+    <div id="hourList"></div>
+  </section>
+  <section id="week">
+    <div class="heading"><h2><span data-icon="calendar-days"></span>7-day forecast</h2><button data-action="week" title="Open daily forecast list" data-icon="chevron-right"></button></div>
+    <div id="days"></div>
+  </section>
+</div>
+<section id="planner" data-page="planner" aria-labelledby="planTitle" hidden>
+  <div class="plan-cover">
+    <div class="plan-toolbar">
+      <span class="plan-kicker"><span data-icon="calendar-days"></span>Day planner</span>
+      <label class="plan-profile"><span data-icon="user-round"></span><select id="planProfile" aria-label="Activity profile"></select></label>
+      <button id="planRefresh" data-icon="refresh-cw" title="Refresh daily recommendations"></button>
+    </div>
+    <h2 id="planTitle">Plan Your Day with Weather</h2>
+    <div id="planWeather"></div>
+    <div id="planAdvice" aria-live="polite">Checking station readings…</div>
+  </div>
+  <div id="planHighlights"></div>
+  <div class="plan-times">
+    <div class="plan-heading"><h3><span data-icon="clock-3"></span>Best Time Today</h3>
+      <button class="chip" id="checkHours" disabled>Check hourly forecast</button></div>
+    <p id="timeInfo" role="status"></p>
+    <div id="timeWindows"></div>
+  </div>
+  <div id="industryPlan" hidden></div>
+  <div class="plan-heading">
+    <h3 id="picksTitle">Top five activities</h3>
+    <button id="savedPicks" class="chip" aria-pressed="false"><span data-icon="bookmark"></span>Favourites <span id="savedCount"></span></button>
+  </div>
+  <div id="planFilters" role="group" aria-label="Activity categories"></div>
+  <div id="planCards"></div>
+  <p class="plan-note">Suggestions depend on available readings. Check local warnings and conditions before heading out.</p>
+  <details class="plan-help">
+    <summary>How the planner rates activities<span data-icon="chevron-right"></span></summary>
+    <p>Ratings use the latest station reading and daily forecast. Profile preferences break ties. Favourites never override warnings. Outdoor suggestions pause after 10 minutes without new readings.</p>
+    <p>The planner uses conservative limits for outdoor activities, including 35°C heat, 5°C cold and a 50% rain chance. Your alert settings can make some limits stricter. These planning rules cannot certify personal or workplace safety.</p>
+    <p>Best Time Today compares complete forecast hours remaining in the station’s time zone. It favours daylight and lower precipitation chances outdoors. It leaves extra time indoors during poor weather. Hourly checks expire after one hour.</p>
+    <p>See guidance on <a href="https://www.weather.gov/safety/heat-during" target="_blank" rel="noopener">heat</a>,
+      <a href="https://www.weather.gov/safety/lightning" target="_blank" rel="noopener">lightning</a>,
+      <a href="https://www.weather.gov/safety/fog-driving" target="_blank" rel="noopener">fog</a> and
+      <a href="https://www.airnow.gov/aqi/aqi-basics/" target="_blank" rel="noopener">air quality</a>.</p>
+  </details>
+</section>
+<div id="analytics" data-page="analytics" hidden>
+  <div class="analysis-tools">
+    <div class="analysis-source"><span data-icon="radio"></span><span id="analysisCount" role="status">Loading station history…</span></div>
+    <button class="chip" id="analysisPreview" data-action="preview" hidden>Explore demo</button>
+    <div class="analysis-switch" id="analysisRange" role="group" aria-label="Period ending at the latest reading">
+      <button data-period="1">1h</button><button data-period="6">6h</button><button data-period="24">24h</button>
+      <button data-period="all" aria-pressed="true">All</button>
+      <button data-period="custom"><span data-icon="calendar-days"></span>Custom</button>
+    </div>
+    <button class="chip" data-action="refresh" title="Refresh readings" data-icon="refresh-cw"></button>
+  </div>
+  <div id="analysisDates" hidden>
+    <label>From<input id="begin" type="datetime-local"></label>
+    <label>Through<input id="end" type="datetime-local"></label>
+    <button class="chip" id="clearDates">Reset dates</button>
+  </div>
+  <div id="sensorPicker" role="group" aria-label="Select sensors to compare"></div>
+  <section id="analysis" aria-labelledby="analysisTitle">
+    <div class="analysis-heading">
+      <h2 id="analysisTitle"><span data-icon="chart-no-axes-combined"></span>Sensor comparison</h2>
+      <div class="analysis-switch" id="analysisMode" role="group" aria-label="Chart layout">
+        <button data-layout="overlay">Overlay</button><button data-layout="split">Split</button>
+      </div>
+    </div>
+    <p id="analysisHelp"></p>
+    <div id="analysisGraph"></div>
+    <div id="analysisInspect" hidden>
+      <output id="analysisValues"></output>
+      <button class="chip" id="pinReading" aria-pressed="false"><span data-icon="bookmark"></span><span>Pin reading</span></button>
+    </div>
+    <div id="analysisBaseline" hidden></div>
+  </section>
+  <section id="analysisStats" aria-labelledby="statsTitle">
+    <div class="analysis-heading">
+      <h2 id="statsTitle"><span data-icon="activity"></span>Period summary</h2>
+      <button class="chip" data-action="history">Reading table <span data-icon="chevron-right"></span></button>
+    </div>
+    <div id="statsBody"></div>
+    <p id="analysisNotes"></p>
+  </section>
+</div>
+<div id="feedback" data-page="feedback" hidden>
+  <section aria-labelledby="feedbackHeading">
+    <h2 id="feedbackHeading">Help improve WeatherIQ</h2>
+    <p class="feedback-intro">Tell us what works for you or where you ran into trouble.</p>
+    <div id="feedbackType" role="group" aria-label="Message type">
+      <button type="button" data-kind="feedback" aria-pressed="true"><span data-icon="feedback"></span>Share feedback</button>
+      <button type="button" data-kind="issue" aria-pressed="false"><span data-icon="issue"></span>Report an issue</button>
+    </div>
+    <form id="feedbackForm" autocomplete="off">
+      <fieldset id="feedbackRating">
+        <legend>How was your experience? <span>(optional)</span></legend>
+        <div class="rating-row">
+          <label><input type="radio" name="rating" value="1" aria-label="1 star, very poor"><span aria-hidden="true">★</span></label>
+          <label><input type="radio" name="rating" value="2" aria-label="2 stars, poor"><span aria-hidden="true">★</span></label>
+          <label><input type="radio" name="rating" value="3" aria-label="3 stars, fair"><span aria-hidden="true">★</span></label>
+          <label><input type="radio" name="rating" value="4" aria-label="4 stars, good"><span aria-hidden="true">★</span></label>
+          <label><input type="radio" name="rating" value="5" aria-label="5 stars, excellent"><span aria-hidden="true">★</span></label>
+          <output id="ratingLabel"></output>
+        </div>
+      </fieldset>
+      <label>Dashboard area
+        <select id="feedbackArea">
+          <option>General</option><option>Overview</option><option>Live monitoring</option>
+          <option>Weather forecast</option><option>Activity plan</option><option>Analytics</option>
+          <option>Alerts</option><option>Agriculture</option><option>Map and comparison</option>
+          <option>Ask AI</option><option>Account</option><option>Modes and settings</option>
+        </select>
+      </label>
+      <label>Subject<input id="feedbackSubject" required maxlength="100" placeholder="Summarize your feedback"></label>
+      <label><span class="feedback-line"><span id="feedbackPrompt">What could we improve?</span><span id="feedbackCount">0 / 1200</span></span>
+        <textarea id="feedbackDetails" required maxlength="1200" rows="5" placeholder="Describe your experience or suggest a change."></textarea>
+      </label>
+      <label id="issueStepsLabel" hidden>Steps to reproduce (optional)
+        <textarea id="issueSteps" maxlength="500" rows="3" placeholder="What did you do just before the issue appeared?"></textarea>
+      </label>
+    </form>
+  </section>
+  <section class="feedback-review" aria-labelledby="reviewHeading">
+    <div class="feedback-line"><h2 id="reviewHeading"><span data-icon="send"></span>Review your message</h2><button type="reset" form="feedbackForm">Clear</button></div>
+    <div id="feedbackPreview">
+      <small id="feedbackMeta"></small>
+      <strong id="previewSubject"></strong>
+      <p id="previewBody"></p>
+    </div>
+    <p class="feedback-notice">Continue to GitHub to review and submit a <strong>public issue</strong>. Leave out personal details, passwords and exact locations.</p>
+    <button form="feedbackForm" type="submit" id="feedbackContinue" class="chip primary">Continue to GitHub <span data-icon="arrow-up-right"></span></button>
+    <div class="feedback-tools">
+      <button class="chip" id="copyFeedback"><span data-icon="copy"></span>Copy text</button>
+      <button class="chip" id="downloadFeedback"><span data-icon="download"></span>Download</button>
+    </div>
+    <p role="status" id="feedbackStatus"></p>
+  </section>
+</div>
+<button id="top" data-action="top" title="Back to top" data-icon="chevron-right" hidden></button>
+</main>
+<dialog aria-labelledby="title"><div class="heading"><h2 id="title"></h2><button data-action="close" title="Close" data-icon="x"></button></div><div id="content"></div></dialog>
+<dialog id="modeChooser" aria-labelledby="modeWelcome" aria-describedby="modeIntro">
+  <div class="chooser-inner">
+    <div class="chooser-cover">
+      <div class="chooser-brand"><span data-icon="cloud-sun"></span>Weather<b>IQ</b></div>
+      <h1 id="modeWelcome" tabindex="-1">Welcome to Smart Weather Intelligence</h1>
+      <p id="modeIntro">Choose your industry to experience personalized environmental monitoring.</p>
+    </div>
+    <div class="chooser-options">
+      <div id="modeGrid" role="group" aria-label="Dashboard modes"></div>
+      <div class="chooser-footer">
+        <div class="chooser-actions"><button id="universalMode"><span data-icon="cloud-sun"></span>Universal Monitoring</button><button id="modeCancel" hidden>Cancel</button><button id="modeApply" disabled><span>Continue</span><span data-icon="chevron-right"></span></button></div>
+        <small id="modeSave">You can switch modes anytime from the sidebar.</small>
+      </div>
+    </div>
+  </div>
+</dialog>
+<div id="alertStack" aria-label="New notifications" aria-live="polite" aria-relevant="additions"></div>
+<div id="toast" role="status"></div>
+</body>
+</html>
