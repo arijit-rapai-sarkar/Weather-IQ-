@@ -1,4 +1,4 @@
-﻿/* Dashboard shell */
+/* Dashboard shell */
 :root{
  --rail:228px;--muted:#aabbd3;--line:#93b5ef29;--blue:#63d9ff;
  --gap:20px;--pad:22px;--frost:blur(12px);
@@ -70,6 +70,7 @@ body:is([data-weather=cloudy],[data-weather=hazy]){--landscape:linear-gradient(#
 .station-line{gap:18px}
 .location{gap:9px}
 #city{font-size:18px;font-weight:570}
+#hero #city[data-device]:before{content:attr(data-device);display:block;text-align:left;font-size:11px;font-weight:500;color:#d6e9ff}
 .location .icon{color:white;font-size:15px}
 .location span:last-child svg{width:16px;transform:rotate(90deg)}
 #status,#sync,#current .chip{background:#08193694;border:1px solid #d2edff40;padding:6px 12px;border-radius:25px;color:#f4f9ff;font-size:12px;flex-shrink:0}

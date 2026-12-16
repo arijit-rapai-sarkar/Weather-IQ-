@@ -188,7 +188,7 @@ html.industry body:before{
 html.industry #sidebar{background:color-mix(in srgb,var(--tint) 22%,#071421)}
 html.industry .dashboard #modeBrief{grid-row:1;backdrop-filter:blur(18px)}
 html.industry .dashboard #hero{grid-row:2}
-html.industry #city:before{content:"Outdoor station";display:block;text-align:left;font-size:11px;color:#d6e9ff}
+html.industry #city:before{content:attr(data-device);display:block;text-align:left;font-size:11px;color:#d6e9ff}
 html.industry #hero .location{min-width:0}
 html.industry #hero #city{overflow-wrap:anywhere}
 html.industry #modeBrief .industry-status[data-missing=true]:before{background:#ffd18e;box-shadow:none}

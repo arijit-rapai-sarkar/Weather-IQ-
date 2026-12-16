@@ -50,7 +50,7 @@
   form.onsubmit=event=>{
     event.preventDefault()
     const {header,title,body}=message()
-    const url=new URL('https://github.com/arijit-rapai-sarkar/weather-io-2.0/issues/new')
+    const url=new URL('https://github.com/arijit-rapai-sarkar/Weather-IQ-/issues/new')
     url.searchParams.set('title',title)
     url.searchParams.set('body',header+'\n\n'+body)
     window.open(url.href,'_blank','noopener,noreferrer')

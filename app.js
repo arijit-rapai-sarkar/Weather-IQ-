@@ -52,9 +52,9 @@ function sample(){
     score:{score:48,label:'Fair',explanation:'High humidity and rain are the main factors lowering this sample score.'}}
 }
 
-// VS Code Live Server serves static files on its own development port.
+// Local static dev servers (VS Code Live Server, Vite, http.server) serve on separate ports.
 const liveServer = ['localhost','127.0.0.1','[::1]'].includes(location.hostname)
-  && /^55\d{2}$/.test(location.port)
+  && /^(55\d{2}|517\d|417\d|300\d|808\d)$/.test(location.port)
 const apiBase = liveServer ? location.protocol+'//'+location.hostname+':8000/api/' : '/api/'
 
 async function api(path,body){
@@ -237,10 +237,14 @@ function renderOutlook(today){
 function render(){
   const {current:c,days,score,health,demo}=state
   const loc=health?.device?.location
-  $('#city').textContent=demo?'Demo station':loc?[loc.city,loc.state].filter(Boolean).join(', '):'Weather station'
+  const cityLabel=demo?'Demo station':loc?[loc.city,loc.state].filter(Boolean).join(', '):'Weather station'
+  const devLabel=demo?'Demo station':(health?.device?.name||'Outdoor station')
+  $('#city').textContent=cityLabel
+  $('#city').dataset.device=devLabel
   const age=Date.now()-Number(fromUTC(c.timestamp))
   const live=!state.empty && !demo && !state.stale && health?.device?.online && age>=-60000 && age<600000
   $('#status').textContent=state.empty?'Offline':demo?'Demo mode':live?'Live':'Last reading'
+  $('#status').title=devLabel
   $('#status').classList.toggle('live',!!live)
   document.querySelectorAll('#units button').forEach(b=>b.classList.toggle('selected',b.dataset.action===unit))
   const today=days[0]
@@ -297,6 +301,7 @@ function show(title,html){
 function settings(){
   show('Settings',item('Temperature','°'+unit)+
     `<button class="item" data-action="toggle" ${atmosphere.reduced.matches?'disabled':''}>Motion effects<span>${atmosphere.reduced.matches?'Reduced by system':atmosphere.still()?'Off':'On'}</span></button>`+
+    `<button class="item" data-action="station">Station &amp; location<span>${escapeText($('#city').textContent)}</span></button>`+
     note('The dashboard checks for new readings every minute. Times use your browser’s local time.'))
 }
 function action(key){
@@ -342,9 +347,37 @@ function action(key){
       break
     case 'station':
       const device=health?.device
+      const loc=device?.location
+      const curLoc=demo?'':(loc?[loc.city,loc.state].filter(Boolean).join(', '):'')
+      const curDev=demo?'':(device?.name||'')
       show('Weather station',note(state.empty?'No station readings available.':demo?'Demo mode · Sample weather is shown until sensor readings are available.':$('#city').textContent)+
-        item('Device',device?.id)+item('Status',device?.status||'Unavailable')+item('Readings today',health?.totalReadingsToday)+item('Last reading',current.timestamp?fromUTC(current.timestamp).toLocaleString():'None')+
+        item('Station name',demo?'Demo station':(device?.name||'Weather station'))+item('Location',$('#city').textContent)+
+        item('Device ID',device?.id)+item('Status',device?.status||'Unavailable')+item('Readings today',health?.totalReadingsToday)+item('Last reading',current.timestamp?fromUTC(current.timestamp).toLocaleString():'None')+
+        `<h3>Edit station &amp; location</h3><form id="stationConfigForm" class="credentials">`+
+        `<label>Station / Device name (e.g. Home 1, Farm 1)<input name="device_name" maxlength="64" placeholder="Home 1" value="${escapeText(curDev)}"></label>`+
+        `<label>Location name (shown on dashboard)<input name="location_name" maxlength="80" placeholder="Kolkata, West Bengal" value="${escapeText(curLoc)}"></label>`+
+        `<label>Latitude<input name="latitude" type="number" step="any" min="-90" max="90" value="${Number.isFinite(loc?.lat)?loc.lat:22.738318}"></label>`+
+        `<label>Longitude<input name="longitude" type="number" step="any" min="-180" max="180" value="${Number.isFinite(loc?.lng)?loc.lng:88.479709}"></label>`+
+        `<p id="notice"></p><button type="submit" class="chip primary">Save station &amp; location</button></form>`+
         `<div class="chips"><button class="chip" data-action="feed">${icon('radio')} Sensor feed</button><button class="chip" data-action="map">${icon('map')} Weather map</button><button class="chip" data-action="compare">${icon('arrow-left-right')} Compare weather</button></div>`)
+      dialog.className='station-view'
+      const form=$('#stationConfigForm')
+      form.onsubmit=async e=>{
+        e.preventDefault()
+        const notice=$('#notice'),btn=form.querySelector('button[type=submit]')
+        const dev=form.elements.device_name.value.trim(),locName=form.elements.location_name.value.trim()
+        const lat=Number(form.elements.latitude.value),lng=Number(form.elements.longitude.value)
+        if(!dev && !locName){notice.textContent='Enter a station name or location name.';return}
+        if(!Number.isFinite(lat)||lat<-90||lat>90||!Number.isFinite(lng)||lng<-180||lng>180){notice.textContent='Enter valid latitude and longitude.';return}
+        btn.disabled=true;btn.textContent='Saving…';notice.textContent=''
+        const updated=await api('station/config',{device_name:dev||null,location_name:locName||null,latitude:lat,longitude:lng})
+        if(!updated){btn.disabled=false;btn.textContent='Save station & location';notice.textContent='Could not save station configuration.';return}
+        if(state?.health?.device){
+          state.health.device.name=updated.device_name||dev||state.health.device.name
+          state.health.device.location={lat:updated.lat,lng:updated.lng,city:updated.city,state:updated.state}
+        }
+        render();toast('Station & location saved');dialog.close();refresh()
+      }
       break
     case 'history':
       showSensorHistory()
