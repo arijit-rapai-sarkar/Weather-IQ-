@@ -1,4 +1,4 @@
-﻿/* Keep the dashboard accessible while signed out. */
+/* Keep the dashboard accessible while signed out. */
 #account{order:2;gap:8px;flex:none;border:1px solid var(--line);border-radius:24px;background:#cde5ff12;padding:0 15px;height:44px;font-size:14px}
 #account span{max-width:110px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 #account svg{color:var(--blue)}
@@ -9,6 +9,7 @@ nav button{flex-shrink:0}
 .logo{margin-bottom:clamp(6px,4vh,48px)}
 nav button:hover,#account:hover{background-color:#cde5ff21}
 dialog:is(.map-view,.compare-view){width:min(640px,94vw)}
+dialog.station-view{width:min(500px,94vw)}
 dialog.assistant-view{width:min(540px,94vw)}
 dialog[class$="-view"]{max-height:92dvh;overscroll-behavior:contain;background:linear-gradient(155deg,#20364df5,#101a30f7);scrollbar-width:thin}
 dialog[class$="-view"] #content{margin-top:14px}
@@ -48,6 +49,7 @@ dialog a{color:var(--blue)}
 .credentials{display:grid;gap:14px}
 .credentials label{font-size:14px;color:var(--muted)}
 .credentials input{display:block;width:100%;margin-top:6px;color:white}
+.coords-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .credentials .primary{width:100%;min-height:46px;font-size:15px}
 .identity{overflow-wrap:anywhere}
 .identity svg{color:#82e0c9;flex:none}
@@ -61,12 +63,15 @@ dialog a{color:var(--blue)}
 .bubble.user{align-self:flex-end;background:#81bfff25;border-radius:16px 16px 3px 16px}
 .bubble small{font-size:11px;color:var(--blue)}
 #suggestions .chip{font-size:12px;padding:6px 10px}
-@media(min-width:761px) and (max-width:1050px){
+@media(min-width:761px) and (max-width:860px){
  header{gap:9px}
  #account{width:42px;height:42px;padding:0}
  #account span{display:none}
  .tools{gap:7px}
  .ask{padding:0 14px}
+}
+@media(max-width:520px){
+ .coords-row{grid-template-columns:1fr}
 }
 @media(max-width:760px){
  #account{order:0;margin-left:auto;height:37px;padding:0 10px;font-size:13px}

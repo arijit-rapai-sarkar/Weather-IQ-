@@ -1,4 +1,4 @@
-﻿@font-face{font-family:Inter;src:url(inter.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter;src:url(inter.woff2);font-weight:100 900;font-display:swap}
 *{box-sizing:border-box}
 :root{
  color-scheme:dark;--muted:#c0cde2;--line:#e7f1ff29;--blue:#a4ddff;
@@ -117,13 +117,13 @@ h2 .icon{color:var(--blue);font-size:.82em}
 .metrics .icon{color:var(--blue);display:inline-block;vertical-align:-3px;font-size:13px;margin-right:5px}
 .metrics em{font-size:12px;font-style:normal}
 .row{gap:clamp(16px,1.8vw,34px);flex:1;margin-top:12px}
-.ring{width:clamp(94px,8vw,142px);aspect-ratio:1;position:relative;flex:none;display:grid;place-content:center;text-align:center;font-size:33px;letter-spacing:-1px}
+.ring{width:clamp(86px,7.2vw,124px);aspect-ratio:1;position:relative;flex:none;display:grid;place-content:center;text-align:center;font-size:clamp(24px,2.2vw,32px);letter-spacing:-1px}
 .ring svg{position:absolute;width:100%;transform:rotate(-90deg)}
 .ring small{font-size:12px;margin:0;letter-spacing:0}
 .detail p,.note{font-size:14px;color:var(--muted);line-height:1.55;margin-top:6px}
 .detail strong{font-size:20px;color:#74e2c5}
-.aqi{font-size:38px;letter-spacing:-1.5px}
-.badge{font-size:13px;letter-spacing:0;vertical-align:middle;padding:6px 12px;border-radius:22px;margin-left:12px;background:#ffffff0c}
+.aqi{font-size:clamp(28px,2.4vw,36px);letter-spacing:-1.2px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.badge{font-size:12px;letter-spacing:0;vertical-align:middle;padding:5px 11px;border-radius:22px;margin-left:0;background:#ffffff0c}
 .scale{height:7px;background:linear-gradient(90deg,#60ddb0,#e9df65 20%,#ffac58 40%,#ff706c 60%,#be80ec 80%,#944970);border-radius:8px;position:relative;margin-top:14px}
 .scale:before{content:"";position:absolute;top:50%;left:var(--level);transform:translate(-50%,-50%);border:3px solid white;width:9px;height:9px;background:#18202a;border-radius:50%;box-shadow:0 1px 6px #0008}
 #air .axis{margin:10px 0 0;font-size:12px}
@@ -134,9 +134,9 @@ dialog::backdrop{background:#02091980;backdrop-filter:blur(9px);animation:fade .
 .item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}
 .item span{color:var(--muted)}
 #content .weather{width:36px}
-form{display:flex;gap:10px;margin-top:16px}
+:is(#search,#question){display:flex;gap:10px;margin-top:16px}
 input{min-width:0;flex:1;border:1px solid var(--line);background:#0d131e;border-radius:12px;padding:12px}
-form button{border-radius:12px;background:#325782;width:44px}
+:is(#search,#question) button{border-radius:12px;background:#325782;width:44px}
 #answer{white-space:pre-line;overflow-wrap:anywhere}
 #toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:#32425b;padding:12px 20px;border-radius:24px;pointer-events:none;opacity:0;transition:opacity .25s;text-align:center}
 #toast.show{opacity:1}

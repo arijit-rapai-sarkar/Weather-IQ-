@@ -356,8 +356,8 @@ function action(key){
         `<h3>Edit station &amp; location</h3><form id="stationConfigForm" class="credentials">`+
         `<label>Station / Device name (e.g. Home 1, Farm 1)<input name="device_name" maxlength="64" placeholder="Home 1" value="${escapeText(curDev)}"></label>`+
         `<label>Location name (shown on dashboard)<input name="location_name" maxlength="80" placeholder="Kolkata, West Bengal" value="${escapeText(curLoc)}"></label>`+
-        `<label>Latitude<input name="latitude" type="number" step="any" min="-90" max="90" value="${Number.isFinite(loc?.lat)?loc.lat:22.738318}"></label>`+
-        `<label>Longitude<input name="longitude" type="number" step="any" min="-180" max="180" value="${Number.isFinite(loc?.lng)?loc.lng:88.479709}"></label>`+
+        `<div class="coords-row"><label>Latitude<input name="latitude" type="number" step="any" min="-90" max="90" value="${Number.isFinite(loc?.lat)?loc.lat:22.738318}"></label>`+
+        `<label>Longitude<input name="longitude" type="number" step="any" min="-180" max="180" value="${Number.isFinite(loc?.lng)?loc.lng:88.479709}"></label></div>`+
         `<p id="notice"></p><button type="submit" class="chip primary">Save station &amp; location</button></form>`+
         `<div class="chips"><button class="chip" data-action="feed">${icon('radio')} Sensor feed</button><button class="chip" data-action="map">${icon('map')} Weather map</button><button class="chip" data-action="compare">${icon('arrow-left-right')} Compare weather</button></div>`)
       dialog.className='station-view'
